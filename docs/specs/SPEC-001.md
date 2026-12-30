@@ -1,11 +1,11 @@
 # SPEC-001 — Project Bootstrap
 
-**Version:** 0.1  
-**Date:** 2026-12-30  
-**Status:** Draft for explicit owner approval — implementation not started  
-**Tracking:** [BOOT-001 / Issue #2](https://github.com/Lisiscus/bandos/issues/2)  
-**Predecessor:** PREP-001 / Issue #1; local preparation commit reported as `e9cdbf904134612eca5edb815ab3532cfd213bdd`  
-**Architecture approval:** G0-BOOT-001 (bootstrap baseline only)  
+**Version:** 0.1
+**Date:** 2026-12-30
+**Status:** Draft for explicit owner approval — implementation not started
+**Tracking:** [BOOT-001 / Issue #2](https://github.com/Lisiscus/bandos/issues/2)
+**Predecessor:** PREP-001 / Issue #1; local preparation commit reported as `e9cdbf904134612eca5edb815ab3532cfd213bdd`
+**Architecture approval:** G0-BOOT-001 (bootstrap baseline only)
 **Target:** R0.1 January demonstration, 16-hour initial implementation timebox (estimate, not guarantee)
 
 ## 1. Purpose
@@ -16,8 +16,8 @@ This specification implements infrastructure and operational scaffolding only. I
 
 ## 2. Inputs and preconditions
 
-- Review the current repository documents: `docs/requirements/ARD.md`, `docs/requirements/functional-design.md`, `docs/architecture/SAD.md`, `docs/architecture/ADR.md`, domain model, DevSecOps audit, delivery plan, `AGENTS.md` and `.github/copilot-instructions.md`.
-- Read `docs/architecture/G0-Bootstrap-Approval.md` and reconcile any material conflict before implementation. This specification becomes active only upon explicit owner approval.
+- Review the current repository documents: [ARD](../requirements/ARD.md), [functional design](../requirements/functional-design.md), [SAD](../architecture/SAD.md), [ADR](../architecture/ADR.md), [domain model](../architecture/domain-model.md), [DevSecOps audit](../security/devsecops-audit.md), [delivery plan](../planning/delivery-plan.md), [AGENTS.md](../../AGENTS.md) and [.github/copilot-instructions.md](../../.github/copilot-instructions.md).
+- Read [G0-BOOT-001](../architecture/G0-Bootstrap-Approval.md) and reconcile any material conflict before implementation. This specification becomes active only upon explicit owner approval.
 - Confirm PREP-001 changes and their reviewed commit are available in the branch being developed. Last reported state: local commit created, not pushed; public evaluation access must be verified before closing PREP-001 remotely.
 - Record baseline tool versions and worktree state. Reported targets: Node.js 26.15.1, npm 12.2.3; Git, Docker and Docker Compose installed (Docker daemon reportedly reachable). Recheck locally and in CI rather than assuming compatibility.
 - Define the acceptance checks and their expected failure conditions before implementation. No production secrets, accounts, assets or personal data are needed.

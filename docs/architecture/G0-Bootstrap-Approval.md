@@ -1,10 +1,10 @@
 # BandOS — G0 Bootstrap Architecture Approval
 
-**Record:** G0-BOOT-001  
-**Date:** 2026-12-30  
-**Status:** Bootstrap technology baseline approved by project owner; full G0 design gate remains open  
-**Related issues:** [PREP-001 #1](https://github.com/Lisiscus/bandos/issues/1), [BOOT-001 #2](https://github.com/Lisiscus/bandos/issues/2)  
-**Source documents:** ARD v0.4, SAD v0.2, ADR v0.2, functional design v0.4, DevSecOps audit v0.1, January delivery plan v0.2, AGENTS.md v0.1 (use their current repository revisions).
+**Record:** G0-BOOT-001
+**Date:** 2026-12-30
+**Status:** Bootstrap technology baseline approved by project owner; full G0 design gate remains open
+**Related issues:** [PREP-001 #1](https://github.com/Lisiscus/bandos/issues/1), [BOOT-001 #2](https://github.com/Lisiscus/bandos/issues/2)
+**Source documents:** [ARD v0.4](../requirements/ARD.md), [SAD v0.2](SAD.md), [ADR v0.2](ADR.md), [functional design v0.4](../requirements/functional-design.md), [DevSecOps audit v0.1](../security/devsecops-audit.md), [January delivery plan v0.2](../planning/delivery-plan.md), [AGENTS.md v0.1](../../AGENTS.md) (use their current repository revisions).
 
 ## 1. Decision and evidence
 
@@ -38,8 +38,8 @@ PREP-001 local verification was reported by the developer through an AI-assisted
 
 Historical versions cited by the documents were reported unavailable locally. Preserve that traceability limitation; do not fabricate them.
 
-## 4. Repository documentation update
+## 4. Repository reconciliation
 
-Insert this record into `docs/architecture/` and link it from the current `docs/architecture/ADR.md` and `docs/architecture/SAD.md`. Update only the decision status/approval note and relevant bootstrap scope in existing documents. Keep ADR IDs, prior history, pending decisions and source status intact. In `docs/requirements/ARD.md`, distinguish bootstrap approval from full G0 and retain all functional requirements. In `docs/planning/delivery-plan.md`, reference SPEC-001 without committing later features to it. Do not replace newer local documents with older copies.
+This record is linked from the current ADR and SAD documents. The ARD distinguishes bootstrap authorization from the full G0 gate, while the January delivery plan identifies SPEC-001 without authorizing later features. ADR IDs, prior history, pending decisions and source status remain intact. The README and specification cross-reference the same approval record.
 
-Changes are documentation-only: check consistency and relative links; review sanitized public content; record the actual diff and verification. Commit and push only under the repository's human-approval rules. An approval record is not evidence that these edits or any tests have already been performed.
+These are documentation changes only. Commit and push remain subject to the repository's human-approval rules. An approval record is not evidence that these edits or any tests have already been performed.

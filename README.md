@@ -61,7 +61,7 @@ This is the proposed logical architecture; it does not describe an already deplo
 
 ## Technology baseline
 
-The following stack is the current design baseline. Exact compatible versions will be verified and pinned during SPEC-001; provisional decisions require review before implementation.
+The following stack is the approved bootstrap baseline recorded in [G0-BOOT-001](docs/architecture/G0-Bootstrap-Approval.md). Exact compatible versions will be verified and pinned during SPEC-001. This approval does not close full G0 or authorize authentication, inventory, commerce or other implementation specifications.
 
 | Layer | Planned technology |
 | --- | --- |
