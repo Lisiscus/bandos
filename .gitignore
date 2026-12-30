@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+.astro/
+coverage/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Local files
+.DS_Store
+Thumbs.db
+
+# Secrets
+*.pem
+*.key
+
+# Database backups
+*.sql.gz
+*.dump
