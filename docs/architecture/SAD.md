@@ -3,6 +3,8 @@
 
 **Cambios v0.2:** Node.js 26.15.1 LTS como objetivo de bootstrap, repositorio público hasta evaluación y TDD obligatorio; AGENTS.md v0.1 en inglés. No se declaran controles implantados ni se cambia el alcance R0.1.
 
+**Actualización 2026-12-30:** G0-BOOT-001 aprueba el stack tecnológico de bootstrap para preparar SPEC-001. Véase [G0-Bootstrap-Approval.md](G0-Bootstrap-Approval.md). Esta aprobación no verifica compatibilidad, implementación ni el cierre completo de G0.
+
 ## 0. Control del documento y alcance
 
 Complementa ARD v0.4, diseño funcional v0.4, dominio/ERD v0.2 (74 entidades lógicas, 99 relaciones), auditoría DevSecOps v0.1, evaluación académica v0.1 y plan enero v0.2. No los sustituye ni reduce el alcance objetivo. Las 74 entidades no son un compromiso de crear 74 tablas en enero.
@@ -486,7 +488,7 @@ Definition of Done por issue: spec/acceptance escrita, invariantes y roles, TDD 
 | SEC-15, SEC-21 | correo/actividad real bloqueada hasta política y proveedor | T-SEC-14; G5/G6 |
 | SEC-16–19 | CI, secretos, restore y telemetría | T-SEC-13 y pruebas CI; G1/G2 |
 
-G0 no cerrado formalmente hasta aceptar decisiones y primer scope; cada gate se cierra con evidencia, no con este documento. No producir comercio real ni mailing/IA con datos reales antes de G6. Próximos pendientes: respuesta explícita de preferencias (si distinta, actualizar ADR), versiones e IdP/MFA, límites y proveedor IA/STT, alojamiento y presupuesto, política de retención, matriz final de permisos, extractos/URLs reales y titular/proveedores comerciales.
+G0 no cerrado formalmente hasta aceptar decisiones y primer scope; el baseline tecnológico queda registrado por [G0-BOOT-001](G0-Bootstrap-Approval.md), pero cada gate se cierra con evidencia, no con esta aprobación. No producir comercio real ni mailing/IA con datos reales antes de G6. Próximos pendientes: versiones e IdP/MFA, límites y proveedor IA/STT, alojamiento y presupuesto, política de retención, matriz final de permisos, extractos/URLs reales y titular/proveedores comerciales.
 **Go de diseño:** comenzar bootstrap y primer corte al aprobar el SAD. **No-go:** lanzamiento real, pagos, voz o escritura libre, migración definitiva sin gates.
 
 ## 15. Referencias verificadas

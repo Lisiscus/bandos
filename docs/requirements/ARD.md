@@ -119,4 +119,6 @@ Para detalles y gates: Auditoría DevSecOps v0.1. Las métricas son objetivos a 
 | D-06 | Hosting y presupuesto real, SLA/RPO/RTO, secretos, SMTP y almacenamiento. |
 | D-07 | Validar alcance académico recomendado; alcance de diseño no obliga a terminar 100% en una única entrega. |
 
+**Actualización de bootstrap:** G0-BOOT-001 aprueba el stack tecnológico para preparar SPEC-001. Véase [G0-Bootstrap-Approval.md](../architecture/G0-Bootstrap-Approval.md). Esta aprobación no sustituye ni cierra el Gate G0 completo, G1 ni los gates posteriores.
+
 **Gate G0:** validar requisitos, riesgos y alcance de evaluación antes del SAD. Respetar SOLID/Clean Architecture y TDD obligatorio desde primer corte; el código público no implica servicios públicos ni autorización para datos reales. No comenzar implementación de módulos críticos sin criterios de aceptación y controles.

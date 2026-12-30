@@ -5,6 +5,8 @@
 
 Las decisiones siguientes son registros de arquitectura, no resultados de benchmark ni controles implantados. El usuario manifestó preferencia por Astro y React y aceptó continuar, sin responder de forma individual al último cuestionario; las opciones restantes son provisionales. Cada ADR puede sustituirse por otro sin borrar el historial. Estado: **propuesto**, **confirmado por requisitos** o **pendiente de spike**. Tras aprobación y evidencia, actualizar estado con fecha y responsable.
 
+**Bootstrap aprobado:** G0-BOOT-001, registrado en [G0-Bootstrap-Approval.md](G0-Bootstrap-Approval.md), aprueba el baseline tecnológico para preparar SPEC-001. Esta aprobación no verifica compatibilidad, implementación, G0 completo ni gates posteriores. Los proveedores, permisos, MFA, hosting y decisiones comerciales siguen pendientes.
+
 ## ADR-001 — Monolito modular con Clean Architecture
 - **Estado:** confirmado por requisitos de SOLID/Clean; monolito modular propuesto.
 - **Contexto:** desarrollador individual, 3–5 gestores, lógica comercial consistente y servicios externos. La complejidad principal está en reglas/transacciones, no escala.
@@ -14,7 +16,7 @@ Las decisiones siguientes son registros de arquitectura, no resultados de benchm
 - **Revisar si:** volumen/operación medidos o equipos independientes justifican separar un módulo. Evidencia: test imports, tests de casos sin DB y contrato, H1 vertical.
 
 ## ADR-002 — Astro para web/tienda con SSR + React Islands
-- **Estado:** preferencia Astro confirmada; SSR por defecto provisional.
+- **Estado:** baseline aprobado para bootstrap por G0-BOOT-001; SSR por defecto provisional.
 - **Contexto:** CMS gestionado desde panel, SEO conservado y páginas comerciales mutables.
 - **Alternativas:** SSG puro + rebuild al publicar (simple alojar, latencia/invalidación y stock), SPA React completa (interacción fácil pero SEO/HTML de servidor extra), Next.js (SSR completo, nueva convención), Astro SSR + islas.
 - **Decisión:** Node adapter standalone; output server, prerender solo páginas realmente estáticas, SSR de contenido publicado/ficha y precio mostrado. Islas React para stock/variantes/cart/checkout/player. API es única fuente de reglas. No SSR de contenido privado al origen público.
@@ -22,7 +24,7 @@ Las decisiones siguientes son registros de arquitectura, no resultados de benchm
 - **Revisar si:** coste SSR, caché medido o CMS publicación con invalidación fiable; mantener URLs. Evidencia: noticia aparece tras publicar y borrar borrador no cambia público; HTML SEO verificable.
 
 ## ADR-003 — React + Vite dashboard
-- **Estado:** confirmado.
+- **Estado:** confirmado y baseline aprobado para bootstrap por G0-BOOT-001.
 - **Contexto:** panel privado, móvil, interacción y tareas complejas, no SEO.
 - **Alternativas:** Astro panel, Next.js SSR panel, React SPA.
 - **Decisión:** React + Vite, router cliente, Tailwind y componentes accesibles; consultas tipadas y loading/error/empty. TanStack Query candidato si evita cache/requests manuales; mínima librería.
@@ -30,7 +32,7 @@ Las decisiones siguientes son registros de arquitectura, no resultados de benchm
 - **Revisar si:** necesidades nativas u offline justificadas; no migrar por moda. Evidencia: flujo de venta móvil y accesibilidad básica.
 
 ## ADR-004 — Express + TS REST / OpenAPI
-- **Estado:** propuesto.
+- **Estado:** baseline aprobado para bootstrap por G0-BOOT-001; compatibilidad, versiones exactas y evidencia de ejecución pendientes.
 - **Contexto:** encaje con temario de backend, experiencia JS/TS, plazo enero, necesidad de portabilidad.
 - **Alternativas:** Express (mínimo y flexible, requiere organizar controles), Fastify (schemas/plugins, buena alternativa si se domina), NestJS (estructura/DI, más convenciones), endpoints Astro (acoplar web y negocio).
 - **Decisión:** Express 5 candidato, Zod en transporte, OpenAPI 3.1 generado/verificado, Node.js 26.15.1 LTS elegido por el autor (antes candidato 24 LTS; compatibilidad completa pendiente de spike), TS strict / ESM. Express no llega al Domain. Sin duplicar schemas contract/manual; errores y DTO explícitos.
@@ -38,7 +40,7 @@ Las decisiones siguientes son registros de arquitectura, no resultados de benchm
 - **Revisar si:** spike evidencia incompatibilidad o necesidad importante; permitir Fastify reemplazando adaptadores no dominio. Evidencia: health, contract tests, fixture controller, imports.
 
 ## ADR-005 — PostgreSQL + Prisma
-- **Estado:** propuesto.
+- **Estado:** baseline aprobado para bootstrap sujeto a compatibilidad por G0-BOOT-001; acceso real aislado y versión exacta pendientes.
 - **Contexto:** inventario compartido, relación de datos y restricciones transaccionales.
 - **Alternativas:** SQLite (desarrollo simple, no representa concurrencia PostgreSQL objetivo), SQL directo (control, mapping manual), Drizzle (más SQL explícito), Prisma (mapping tipado/migraciones, deuda si se filtra al dominio).
 - **Decisión:** PostgreSQL versión soportada, Prisma estable compatible; SQL parametrizado/DDL manual para constraints/locks cuando no se expresan directamente. Money exacto, peso gramos, snapshots. UnitOfWork transaccional; no Prisma en Domain/UI.
@@ -46,7 +48,7 @@ Las decisiones siguientes son registros de arquitectura, no resultados de benchm
 - **Revisar si:** feature/driver incompatibles, costes o query medido; preservar puertos. Evidencia: 2 ventas última unidad, rollback, idem request diferente 409, restore.
 
 ## ADR-006 — Monorepo npm workspaces y visibilidad pública
-- **Estado:** monorepo propuesto; repositorio público durante desarrollo/evaluación confirmado por el autor, sustituye la propuesta de repo privado de v0.1.
+- **Estado:** monorepo y repositorio público durante desarrollo/evaluación aprobados por G0-BOOT-001; sustituye la propuesta de repo privado de v0.1.
 - **Contexto:** un autor, 3 aplicaciones, contratos TS compartidos y mismo ciclo de revisión.
 - **Alternativas:** multi-repo (despliegues totalmente separados pero coordinación/duplicación), pnpm/Nx/Turbo (funciones útiles pero nuevas herramientas).
 - **Decisión:** un repo Git público durante desarrollo y evaluación académica, apps/web, apps/admin, apps/api, packages/contracts; un lockfile, versión runtime, scripts root, CI por workspace. Deploys independientes posibles; compartir DTO no dominio/prisma.
@@ -86,7 +88,7 @@ Las decisiones siguientes son registros de arquitectura, no resultados de benchm
 - **Revisar si:** requisitos de streaming, límites/regiones o coste; adapter no dominio. Evidencia: tema/enlace válido, borrador aislado, mapa real y pruebas antes de migrar.
 
 ## ADR-011 — Entorno reproducible, despliegue no ligado a proveedor
-- **Estado:** propuesto; hosting abierto por instrucción del usuario.
+- **Estado:** Docker Compose local y GitHub Actions aprobados para el baseline de bootstrap por G0-BOOT-001; hosting y despliegue abiertos por instrucción del usuario.
 - **Contexto:** renovación inminente hosting existente, necesita demo enero, costo y portabilidad.
 - **Alternativas:** shared hosting existente sin validar Node/DB/jobs, VPS manual (control, operación), PaaS gestionado (menor operación, coste), demo local (sin hosting).
 - **Decisión:** Docker Compose DB local, apps Node dev; CI con GitHub Actions, build, staging privado si cumple requisitos; imagen/procesos reproducibles y Postgres privado. Preferir coste bajo, presupuesto no aprobado; elegir infraestructura tras spike; si no cumple gates, presentar local.

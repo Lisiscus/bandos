@@ -65,4 +65,4 @@ No se garantiza una nota; no existe rúbrica oficial completa aportada. El objet
 
 El cálculo previo 260–382h / 40 h semanales = 6,5–9,55 semanas de esfuerzo total teórico para el MVP académico. No es fecha de entrega prometida; ajustar según productividad real de los primeros cortes y duración de integraciones.
 
-**Siguientes pasos:** aplicar SAD v0.2, ADR v0.2 y AGENTS.md v0.1 (inglés); verificar entorno y definir SPEC-001: Project Bootstrap, con criterios de aceptación y controles previos.
+**Siguientes pasos:** aplicar la actualización tecnológica aprobada en [G0-BOOT-001](../architecture/G0-Bootstrap-Approval.md), revisar SAD v0.2, ADR v0.2 y AGENTS.md v0.1, y obtener la aprobación humana final de [SPEC-001](../specs/SPEC-001.md). Esta aprobación no autoriza AUTH-001, INV-001 ni posteriores funciones comerciales.
