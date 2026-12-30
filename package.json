@@ -1,7 +1,7 @@
 {
   "name": "bandos",
   "version": "0.1.0",
-  "private": false,
+  "private": true,
   "description": "Plataforma integral de gestión para grupos musicales",
   "workspaces": [
     "apps/*",
